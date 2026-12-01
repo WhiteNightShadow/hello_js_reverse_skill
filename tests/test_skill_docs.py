@@ -43,7 +43,10 @@ EXTRA_SITE_TERMS = ['tiktok', 'douyin', '抖音', '瑞数', 'akamai', 'cloudflar
                     'migrate_info', 'migrate_priority', 'aid=1522', 'is_native_h5', 'is_new_h5_bff',
                     'bff_type', 'detail_share', 'promotion_ids', 'isfromvideo', 'use_new_price', 'ui_params',
                     'b_type_new', 'abparams', 'is_in_app', 'is_outside', 'hspc', 'top_notice_banner',
-                    '10001010a']
+                    '10001010a',
+                    'www-hj', 'comment/list', 'comment/reply', 'ms_token', 'acrawler', 'getreferer',
+                    'frontiersign', 'verify_<', 'verify_xxxx', '1%7c', 'region/aid/service', 'odin_tt',
+                    'uifid', '_$webrt', 'bogusindex', 'msnewtokenlist', 'enablepathlist']
 LEGACY_NON_DESENSITIZED_CASES = {
     'README.md',
     '_template.md',
@@ -115,9 +118,25 @@ class GenericMethodTests(unittest.TestCase):
     def test_desensitized_cases_do_not_leak_site_terms(self):
         desensitized = [path for path in sorted((ROOT / 'cases').glob('*.md'))
                         if '平台类型：通用（已脱敏）' in read(path)]
-        self.assertGreaterEqual(len(desensitized), 7)
+        self.assertGreaterEqual(len(desensitized), 8)
         self.assert_absent(sorted(case_keywords()) + EXTRA_SITE_TERMS, desensitized,
                            'Desensitized cases must stay free of site/vendor terms:')
+
+    def test_desensitized_cases_are_not_linked_in_site_lookup_table(self):
+        readme = read(ROOT / 'cases/README.md')
+        site_sections = (
+            readme.split('## 案例索引')[0]
+            + '\n'
+            + readme.split('## 变体关系图', 1)[1].split('## 按需沉淀新案例', 1)[0]
+        )
+        desensitized_stems = [path.stem for path in sorted((ROOT / 'cases').glob('*.md'))
+                              if '平台类型：通用（已脱敏）' in read(path)]
+        leaked = [stem for stem in desensitized_stems if stem in site_sections]
+        self.assertFalse(
+            leaked,
+            'Desensitized cases must not be referenced in site-specific sections of cases/README.md: '
+            + ', '.join(leaked),
+        )
 
     def test_all_new_cases_carry_desensitized_marker(self):
         unmarked = [
