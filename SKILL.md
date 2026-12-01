@@ -7,7 +7,7 @@ description: >
   配套 Camoufox MCP 取证，交付可验证的采集程序，支持分页、断点续采和改版回归。
   仅用于自有或已授权接口；微信小程序 wxapkg 解包使用对应小程序技能。
 metadata:
-  version: "3.17.1"
+  version: "3.18.0"
   mcp-compatible: "1.8.0（旧工作流兼容 1.6.x / 1.7.x；新参数需对应工具 schema；hook_jsvmp_interpreter 需 1.9.3；tap_stage_calls 需 1.9.4；rewrite_source、日志切片、环境包导出需 1.10.0；rdp_debugger 原生断点需 1.11.0+；inject 源码正则插桩、mock body_file、正则跨刷新断点需 1.12.0+；extract_script 与证据直落盘需 1.13.0+；list_network_requests 超长 URL 截断标记 url_truncated 需 1.13.1+）"
 ---
 
@@ -48,7 +48,7 @@ metadata:
 | 现象 | 先别下的结论 | 第一步 | 链路 |
 |---|---|---|---|
 | 只要数据，接口看起来没有签名 | 需要逆向 | 确认鉴权、业务成功条件和分页 | [通用采集](references/general-collection.md) |
-| 带 sign、token 或自定义头，还没动手 | 这个参数一定要算 | 重放成功请求，再按组删减 | [链路 A](references/problem-routing.md#链路-a这个参数到底要不要算) |
+| 带 sign、token 或自定义头，还没动手 | 这个参数一定要算 | 重放成功请求，按组删减；删参失败再测随机值与同格式伪造值区分存在性门禁、算法产物与会话凭证 | [链路 A](references/problem-routing.md#链路-a这个参数到底要不要算) |
 | 别的接口或别的端需要某个头 | 这里也需要 | 按本接口单独验证，多发也可能被拒 | [链路 A](references/problem-routing.md#链路-a这个参数到底要不要算) |
 | HTTP 200 里带明确缺口文案（未登录、无权限、缺参等） | 需要逆向签名或补环境 | 按文案补齐前置条件或记录依赖 | [链路 B](references/problem-routing.md#链路-b服务端拒绝) |
 | HTTP 200 但 0 字节、空壳字段或通用模糊错误码 | 一定是签名缺失或算错 | 先看页面控制组是否到 S3；基线也败则查登录态与同实体其他入口，基线成再做来源替换 | [链路 B](references/problem-routing.md#链路-b服务端拒绝) |
@@ -149,6 +149,7 @@ metadata:
 
 ## 更新记录
 
+- v3.18.0（2026-12-01）：链路 A 新增「参数存在性门禁」四组消融（真值 / 同长随机值 / 空串 / 删键名）与「同格式伪造探针」（区分客户端可算产物与服务端登记的会话级外部凭证，严禁跨接口外推免签结论）；`original-sdk-runtime.md` 补充多安全脚本归属核验与拦截器最终完整 URL 一致性约束，`general-collection.md` 补充单页隐式上限致游标跳页核查，并新增通用脱敏案例与索引防反查门禁。
 - v3.17.1（2026-11-26）：链路 A/B 补充响应诊断显式度（明示缺口文案 vs 0 字节/空壳/模糊码多因同象）与控制组先验分流，明确基线失效时优先核查登录态并横向对比同实体其他官方入口判据，基线成立时再进入来源替换；同步 MCP v1.13.1 契约（`list_network_requests` 与 `wait_for` 请求摘要新增 `url_truncated` / `url_length` 与 `…` 截断标记，读参数或签名前先取完整 URL），补充通用脱敏案例并修复中文 Windows（GBK）下测试与脚本的 UTF-8 编码。
 - v3.17.0（2026-11-24）：新增动态 `eval` 打包壳离线脱壳、三层独立编解码密钥域隔离、Latin-1 二次 UTF-8 膨胀判读、`[i<<2,0,0]` 黑盒恢复自定义 Base64 表、多状态码门禁归因、双代 JSVMP 前缀与字节码容器拆解及空种子退化串 S1 断言，补充两篇通用脱敏案例；同步 MCP v1.13.0（43 个工具，含 `extract_script`、证据直落盘与死会话自愈）。
 - v3.16.0（2026-11-20）：新增多槽联合阈值门禁的 Step 0 未消费样本往返自证与金标准成组折半消融、多态字节码运行期窗口读频与同次密文结构自证提密钥、`patchErrorStackFormat` 跨内核栈格式补丁与基线等价性原则及通用脱敏案例；同步 MCP v1.12.0（`inject` 源码正则插桩、`mock_response.body_file`、正则跨刷新断点）。

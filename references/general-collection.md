@@ -14,7 +14,7 @@ python collect.py --config config/job.json --output artifacts/items.jsonl --resu
 - `items_path` 是 JSON 点路径，例如 `data.items`；空字符串表示顶层数组，数组索引可以写成 `data.0.items`。包含点号的真实属性名请通过自定义 `extract_items` 回调读取。
 - `success_path/success_value` 校验业务成功状态；HTTP 成功不代表采集成功。无业务状态字段时可省略，仍需验证数据结构。
 - `item_key` 可选，例如 `id`；设置后跨页和恢复过程按该字段去重。不配置时保留原始条目。
-- `pagination.mode` 为 `page/offset/cursor/none`。`param` 指定字段；`in="body"` 将分页字段放进 JSON Body，默认在 query。页码默认从 1 开始；offset 默认从 0 开始，并显式设置 `step` 为接口要求的偏移增量。Cursor 指定 `next_path`，下一游标为 null/空字符串时结束，数字 0 仍是有效游标。
+- `pagination.mode` 为 `page/offset/cursor/none`。`param` 指定字段；`in="body"` 将分页字段放进 JSON Body，默认在 query。页码默认从 1 开始；offset 默认从 0 开始，并显式设置 `step` 为接口要求的偏移增量。Cursor 指定 `next_path`，下一游标为 null/空字符串时结束，数字 0 仍是有效游标。部分接口对单页请求条数（如 `count`/`limit`）设隐式上限：超限时返回数组按上限截断，但响应游标或偏移量仍按请求参数步长推进而造成跳页漏采，首采须核对实际返回条数并将单页条数固定在服务端上限以内。
 - `max_pages` 是包含已完成页数的总上限，默认 100；达到上限返回 `limited`，不会无限翻页。提高上限后可恢复。
 - `headers/cookies/params/body/method/timeout` 都来自任务配置。登录态缺失或业务校验失败时停止，不把错误响应当空页。
 - GET/HEAD/OPTIONS 对连接异常、超时、429/5xx 有界重试；POST 等不默认重放。自定义客户端可显式设置 `retry_non_idempotent=True`，调用者应先确认业务幂等条件。

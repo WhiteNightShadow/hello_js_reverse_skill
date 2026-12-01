@@ -51,6 +51,7 @@ AST 属性过滤同时约束方法调用，对象过滤支持 `this.bytecode` �
 | [eval-packer-unwrapping-and-multilayer-codec-separation.md](eval-packer-unwrapping-and-multilayer-codec-separation.md) | **[v3.17 新，已脱敏]** 动态 `eval` 打包壳脱壳、参数/信封/响应三层独立密钥域隔离、Latin-1 二次 UTF-8 膨胀判读与单次会话配额边界 | ★★★★ | R3+R1：离线沙箱接管动态入口脱壳 + `jsdom` 标定绑定会话与 UA 的流式信封 + 静态表与 `zlib` 响应解码 | 不分类 |
 | [custom-b64-envelope-dual-gen-vmp-and-container-disassembly.md](custom-b64-envelope-dual-gen-vmp-and-container-disassembly.md) | **[v3.17 新，已脱敏]** 自定义换表 Base64 明文 JSON 信封、双代 JSVMP 前缀判读、字节码容器（魔数/隐写掩码/前缀码常量池）拆解与 `jsdom` 离线出值 | ★★★★ | R3+R0：三层状态码分层归因 + `[i<<2,0,0]` 探针提表 + `setter` 捕获覆盖式全局容器 + 最小宿主容错离线运行原始实体 | 不分类 |
 | [multi-entry-surface-triage-and-diagnostic-specificity.md](multi-entry-surface-triage-and-diagnostic-specificity.md) | **[v3.17.1 新，已脱敏]** 同实体多入口闸门与诊断显式度分离、控制组失效下的零字节静默拒绝判读、跨域匿名票据握手隔离与超长 URL 预览截断纠偏 | ★★★ | R6 基线核对 → 同实体跨入口判据对比 → 分离匿名票据与登录态前置依赖 | 不分类 |
+| [endpoint-gate-strength-and-opaque-session-credential.md](endpoint-gate-strength-and-opaque-session-credential.md) | **[v3.18 新，已脱敏]** 同域多接口闸门强度分化（参数存在性门禁 vs 完整串真伪校验）、同格式伪造探针判别服务端会话凭证、次级拦截 SDK 归属与分页上限跳页纠偏 | ★★★ | R0（一级接口固定占位）+ R3（子接口最小沙箱运行拦截器喂入完整 URL）+ 四组参数消融 | 不分类 |
 
 [historical-experience-rules.md](historical-experience-rules.md) 是 v3.10 之前的 30 条经验法则原文，含大量单站结论，只作历史追溯，每条的现状见 [旧规则去向](../references/experience-rules-full.md)。
 
@@ -71,6 +72,7 @@ AST 属性过滤同时约束方法调用，对象过滤支持 `this.bytecode` �
 | 外层 `eval(function(...){...})` 多脚本包 + 请求/响应异或密钥流互不通 + Base64 解码约 `1.5×` 膨胀 | eval-packer-unwrapping-and-multilayer-codec-separation | 中（离线动态脱壳、三层独立编解码隔离与单次会话配额判读） |
 | 固定前缀 64 字符集外层信封可解明文 JSON + 内层双代版本前缀并存 + 覆盖式全局容器与空种子 9 字符退化串 | custom-b64-envelope-dual-gen-vmp-and-container-disassembly | 中（`[i<<2,0,0]` 探针提表、多状态码分层归因、容器拆解与 `jsdom` 离线出值） |
 | 同一业务实体存在多条官方入口 + 主入口控制组即回 HTTP 200 空体/模糊风控提示 | multi-entry-surface-triage-and-diagnostic-specificity | 中（控制组先验核对、跨入口诊断显式度对比与前置登录依赖隔离） |
+| 同域名共用拦截 SDK 的父子接口对同一签名参数表现不同 + 伴生参数与会话 Cookie 同值 | endpoint-gate-strength-and-opaque-session-credential | 中（四组存在性门禁消融、同格式伪造探针判别会话凭证与最终完整串签名） |
 
 ## 变体关系图
 
