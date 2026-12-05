@@ -41,6 +41,7 @@ AST 属性过滤同时约束方法调用，对象过滤支持 `this.bytecode` �
 | 案例文件 | 技术特征 | 难度 | 历史方案 / 模板 | 历史分类 |
 |---------|---------|------|---------|---------|
 | [jsvmp-xhr-interceptor-env-emulation.md](jsvmp-xhr-interceptor-env-emulation.md) | JSVMP 字节码虚拟机 + XHR 拦截器 + 多层 SDK 联动 + jsdom 全量环境伪装 | ★★★★★ | jsdom 沙箱 + 58 项环境补丁 + XHR Hook 截出 a_bogus | 行为型 |
+| [jsvmp-env-json-seg-and-ua-consistency.md](jsvmp-env-json-seg-and-ua-consistency.md) | JSVMP + 环境 JSON 段自定义编码（字节重排 + 自定义字母表）+ **UA 与签名内嵌 UA 一致性** | ★★★★★ | jsdom 跑原 SDK 出签名 + 源码注入探针取明文 + 引擎级 trace 定环境读取 + curl_cffi 传；**单变量 UA 对齐把 403 翻成 200** | 签名型 |
 | [jsvmp-ruishu6-cookie-412-sdenv.md](jsvmp-ruishu6-cookie-412-sdenv.md) | JSVMP RS6 + Cookie 生成 + 412 挑战 + sdenv 补环境 | ★★★★★ | sdenv（魔改 jsdom + C++ V8 Addon）让RS JSVMP 真实执行生成 Cookie | 签名型 |
 | [universal-vmp-source-instrumentation.md](universal-vmp-source-instrumentation.md) | **[v2.5.0 新]** 通用 VMP（RS 5/6、Akamai sensor_data、webmssdk、obfuscator.io）+ 首屏挑战 + 混合 Cookie 模式 | ★★★★ | **源码级插桩** + hot_keys 指纹学习 + analyze_cookie_sources 归因（**骨架模板**，由使用者按实际站点填充） | 混合（以签名型为主） |
 | [jsvmp-dual-sign-xhr-intercept-cacheOpts-jsdom-firefox.md](jsvmp-dual-sign-xhr-intercept-cacheOpts-jsdom-firefox.md) | **[v2.7.0 新]** JSVMP 双签名（X-Bogus + X-Gnarly）+ XHR/fetch 双通道拦截 + cacheOpts 初始化 + jsdom Firefox 环境伪装 | ★★★★★ | jsdom 喂入-截出策略 + Firefox 格式 native code 伪装 + cacheOpts 路径注册 + got-scraping TLS 指纹模拟 | 行为型 |
