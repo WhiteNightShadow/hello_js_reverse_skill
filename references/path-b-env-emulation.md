@@ -312,6 +312,13 @@ navigator.connection / getBattery / deviceMemory
 
 完整的差异表和修复代码模板见 references/jsdom-env-patches.md。
 
+#### 自定义编码环境段的快速差分与扰动定位
+
+当签名串内含经过自定义字母表、字节重排或缩进格式 `JSON.stringify(obj, null, 2)` 封装的环境 JSON 段，且全量开启 `rewrite_member_access` 会干扰扁平化 VM 执行时：
+1. **编码器入口单点取明文**：不必先静态硬破外层自定义编码，可在导航/刷新前用 `instrumentation(action="install", inject=[...])` 于编码函数入口插入 1 行转储探针直接获取编码前明文 JSON，将二进制盲猜降维为字段级 diff；同时可配合 `trace_property_access` 获取固定 Gecko 原生点的正向读取线索（注意其仅覆盖固定原生点，未命中不构成否定证据）。
+2. **计数型槽位的真实 DOM 数量扰动**：对明文 JSON 中语义不明的整数字段，在 `jsdom` 中向 `document.head`、`document.body` 或 `navigator.plugins` 增减 `N` 个**真实节点/条目**，若某槽位同步线性变化 `+N`，即可一次锁定其对应的集合计数属性（如 `childElementCount`），且真实节点能自然通过多 DOM API 间的树一致性交叉校验；清理遗留自动化属性（如 `callPhantom` / `_phantom`）须使用 `Reflect.deleteProperty` 并断言 `!(key in window)`，不能仅赋值为 `undefined`。
+3. **先按段替换消融再决定是否仿真高熵图形**：对环境 JSON 内的 `canvas` / `webgl` 等高熵摘要字段，先固定合法传输头（尤其是与环境段内嵌值逐字符一致的 `User-Agent`）做按段替换测试——若非空合法格式即可到达 S3，就不必引入重型无头渲染依赖。
+
 ---
 
 ## 六、步骤 4：patchEnvironment() 实现

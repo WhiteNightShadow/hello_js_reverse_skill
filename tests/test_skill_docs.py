@@ -46,7 +46,11 @@ EXTRA_SITE_TERMS = ['tiktok', 'douyin', '抖音', '瑞数', 'akamai', 'cloudflar
                     '10001010a',
                     'www-hj', 'comment/list', 'comment/reply', 'ms_token', 'acrawler', 'getreferer',
                     'frontiersign', 'verify_<', 'verify_xxxx', '1%7c', 'region/aid/service', 'odin_tt',
-                    'uifid', '_$webrt', 'bogusindex', 'msnewtokenlist', 'enablepathlist']
+                    'uifid', '_$webrt', 'bogusindex', 'msnewtokenlist', 'enablepathlist',
+                    'jd.com', '360buy', 'h5st', 'paramssign', 'functionid', '__genkey', 'jstk.do',
+                    'x-api-eid-token', 'x-rp-client', 'x-referer-page', 'kuangjia', 'notjsonp', 'isselfsku',
+                    'wq_', 'tk03', 'tk06', 'b5216', 'hgfedcbazyxw', '_4uhwe', '_4ekgx', '_4xocz',
+                    'extend.bu', 'webglfp', '112380', 'firefox147', 'firefox144', 'firefox135']
 LEGACY_NON_DESENSITIZED_CASES = {
     'README.md',
     '_template.md',
@@ -118,7 +122,7 @@ class GenericMethodTests(unittest.TestCase):
     def test_desensitized_cases_do_not_leak_site_terms(self):
         desensitized = [path for path in sorted((ROOT / 'cases').glob('*.md'))
                         if '平台类型：通用（已脱敏）' in read(path)]
-        self.assertGreaterEqual(len(desensitized), 8)
+        self.assertGreaterEqual(len(desensitized), 9)
         self.assert_absent(sorted(case_keywords()) + EXTRA_SITE_TERMS, desensitized,
                            'Desensitized cases must stay free of site/vendor terms:')
 
