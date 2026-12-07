@@ -262,12 +262,13 @@ python main.py
 - **curl_cffi**: 带浏览器 TLS 指纹模拟的 HTTP 客户端
 
 ### 调试工具
-- **[camoufox-reverse MCP](https://github.com/WhiteNightShadow/camoufox-reverse-mcp) v1.13.1**: 反检测浏览器逆向分析（统一 API，含主世界/Frame Hook、源码级 AST/结构正则插桩、`extract_script` 动态载荷提取与证据直落盘、`list_network_requests` 超长 URL 截断标记、按请求磁盘 Mock、Firefox 原生 RDP 正则断点调试与可选 Gecko 原生属性追踪）
+- **[camoufox-reverse MCP](https://github.com/WhiteNightShadow/camoufox-reverse-mcp) v1.14.0**: 反检测浏览器逆向分析（统一 API，含主世界/Frame Realm 诊断与 Hook、源码级 AST/结构正则插桩、`extract_script` 动态载荷提取与证据直落盘、`replay_request` 双传输通道重放、有界结构化查询参数与 Cookie 形状摘要、按请求磁盘 Mock、Firefox 原生 RDP 正则断点调试与可选 Gecko 原生属性追踪）
 
 ## 版本记录
 
 | 版本 | 日期 | 要点 |
 |------|------|------|
+| v3.19.0 | 2026-12-07 | 新增 TLS 仿真档位覆盖默认 `User-Agent` 致头与签名失配的防护规则、自定义编码环境段单点注入取明文与真实 DOM 数量扰动定位法及脱敏案例；同步 MCP v1.14.0（44 个工具，含 `replay_request`、`cookies(action="summary")`、`query_params`、`session_epoch` 与 `realm` 诊断）；新增 `.gitattributes` 并修复 `scripts/check-deps.sh` 在 Windows MSYS / Git Bash 下的兼容问题 |
 | v3.18.0 | 2026-12-01 | 链路 A 新增「参数存在性门禁」四组消融与「同格式伪造探针」（区分本地可算产物与服务端登记的会话级外部凭证）；补充多安全脚本归属核验、拦截器改写后完整 URL 一致性与分页隐式上限跳页防护；新增同域多接口闸门强度分化脱敏案例与索引防反查测试门禁 |
 | v3.17.1 | 2026-11-26 | 链路 A/B 补充响应诊断显式度（明示缺口文案 vs 0 字节/空壳/模糊码多因同象）与控制组先验分流，明确基线失效时优先核查登录态并对比同实体其他官方入口判据；同步 MCP v1.13.1 契约（`list_network_requests` / `wait_for` 的 `url_truncated` 预览标记）；新增通用脱敏案例并修复中文 Windows（GBK）下测试与脚本的 UTF-8 编码 |
 | v3.17.0 | 2026-11-24 | 新增动态 `eval` 打包壳脱壳、三层独立密钥域与二次 UTF-8 膨胀判读、`[i<<2,0,0]` 黑盒恢复自定义 Base64 表、多状态码门禁分层、双代 JSVMP 前缀与字节码容器拆解、空种子退化串 S1 断言及两篇脱敏案例；同步 MCP v1.13.0（43 个工具，含 `extract_script`、证据直落盘与死会话自愈） |
@@ -296,7 +297,8 @@ python main.py
 
 ## 社区贡献者
 
-- [@Moojing-jianchuan](https://github.com/Moojing-jianchuan) — 等长字节码流式变换与粗粒度布尔判决分层隔离（#8）、位打包双分发器定长槽位消融与 jsdom 原生性/子 Realm 校准（#9）、多态 JSVMP 窗口自证提密钥与联合门禁折半消融（#10）、动态 `eval` 脱壳与多层编解码/配额边界隔离（#12）、自定义 Base64 探针提表与双代 JSVMP 容器拆解（#13）、同实体多入口判据与诊断显式度分流（#14）、同域多接口存在性门禁与外部会话凭证判别（#15）实践案例，以及配套 MCP 的阶段插桩、源码正则插桩（`inject`）、`extract_script` 载荷脚本提取、通用证据落盘、URL 预览截断标记、死会话自愈与 Firefox RDP 断点调试共建
+- [@Moojing-jianchuan](https://github.com/Moojing-jianchuan) — 等长字节码流式变换与粗粒度布尔判决分层隔离（#8）、位打包双分发器定长槽位消融与 jsdom 原生性/子 Realm 校准（#9）、多态 JSVMP 窗口自证提密钥与联合门禁折半消融（#10）、动态 `eval` 脱壳与多层编解码/配额边界隔离（#12）、自定义 Base64 探针提表与双代 JSVMP 容器拆解（#13）、同实体多入口判据与诊断显式度分流（#14）、同域多接口存在性门禁与外部会话凭证判别（#15）、多段式自定义编码环境段扰动定位与请求头 UA 自洽（#16）实践案例，以及配套 MCP 的阶段插桩、源码正则插桩（`inject`）、`extract_script` 载荷脚本提取、通用证据落盘、`replay_request` 双通道重放与会话纪元/Realm 诊断、URL 预览截断标记、死会话自愈与 Firefox RDP 断点调试共建
+- [@stop666two](https://github.com/stop666two) — Windows `core.autocrlf` / MSYS Git Bash 下 `scripts/check-deps.sh` 路径转换与解释器选择问题定位与修复方案（`camoufox-reverse-mcp#32`）
 
 ## 许可证
 

@@ -1,5 +1,8 @@
 import importlib.util
 import json
+import os
+import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -75,6 +78,44 @@ class ScriptTests(unittest.TestCase):
         for name in ('node-request','vm-sandbox','wasm-loader','browser-auto','env-bundle'):
             result=subprocess.run(['node',str(ROOT/'templates'/name/'main.js'),'--test'],capture_output=True,text=True,encoding='utf-8',timeout=10)
             self.assertEqual(result.returncode,0,result.stderr)
+
+    def test_check_deps_shell_wrapper_handles_msys_cygpath_and_windows_stub(self):
+        wrapper=ROOT/'scripts/check-deps.sh'
+        self.assertNotIn(b'\r',wrapper.read_bytes())
+        self.assertIn('*.sh text eol=lf',(ROOT/'.gitattributes').read_text(encoding='utf-8'))
+        bash=shutil.which('bash')
+        if os.name=='nt':
+            git_cmd=shutil.which('git')
+            git_bash=Path(git_cmd).resolve().parent.parent/'bin/bash.exe' if git_cmd else None
+            if git_bash and git_bash.is_file():bash=str(git_bash)
+            elif bash and 'system32' in bash.lower():bash=None
+        if not bash:self.skipTest('bash unavailable')
+        direct=subprocess.run([bash,str(wrapper),'--mode','python','--json'],
+                              env={**os.environ,'JS_REVERSE_PYTHON':sys.executable},
+                              capture_output=True,text=True,encoding='utf-8',timeout=10)
+        self.assertEqual(direct.returncode,0,direct.stderr)
+        self.assertIn('python',json.loads(direct.stdout)['mode'])
+        if os.name=='nt':return
+        with tempfile.TemporaryDirectory() as folder:
+            bindir=Path(folder)/'bin';bindir.mkdir()
+            marker=Path(folder)/'cygpath_called.txt'
+            fake_cygpath=bindir/'cygpath'
+            fake_cygpath.write_text('#!/usr/bin/env bash\nprintf "%s" "$2" > "'+str(marker)+'"\nprintf "%s\\n" "$2"\n',encoding='utf-8')
+            fake_cygpath.chmod(stat.S_IRWXU)
+            broken_py3=bindir/'python3'
+            broken_py3.write_text('#!/usr/bin/env bash\nexit 9009\n',encoding='utf-8')
+            broken_py3.chmod(stat.S_IRWXU)
+            working_py=bindir/'python'
+            working_py.write_text('#!/usr/bin/env bash\nexec "'+sys.executable+'" "$@"\n',encoding='utf-8')
+            working_py.chmod(stat.S_IRWXU)
+            env={k:v for k,v in os.environ.items() if k!='JS_REVERSE_PYTHON'}
+            env['OS']='Windows_NT'
+            env['PATH']=f"{bindir}{os.pathsep}{env.get('PATH','')}"
+            res=subprocess.run([bash,str(wrapper),'--mode','python','--json'],
+                               env=env,capture_output=True,text=True,encoding='utf-8',timeout=10)
+            self.assertEqual(res.returncode,0,res.stderr)
+            self.assertTrue(marker.is_file())
+            self.assertTrue(json.loads(res.stdout)['ok'])
 
 
 if __name__=='__main__':unittest.main()

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "mcp_version": "1.13.1",
+  "mcp_version": "1.14.0",
   "tools": [
     {
       "name": "check_environment",
@@ -192,6 +192,11 @@
           "overwrite": {
             "default": false,
             "title": "Overwrite",
+            "type": "boolean"
+          },
+          "measure_realm": {
+            "default": true,
+            "title": "Measure Realm",
             "type": "boolean"
           }
         },
@@ -915,6 +920,11 @@
           "after_id": {
             "type": "integer",
             "title": "After Id"
+          },
+          "full_url": {
+            "default": false,
+            "title": "Full Url",
+            "type": "boolean"
           }
         },
         "title": "list_network_requestsArguments",
@@ -1241,6 +1251,66 @@
       }
     },
     {
+      "name": "replay_request",
+      "parameters": {
+        "properties": {
+          "request_id": {
+            "type": "integer",
+            "title": "Request Id"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "set_params": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Set Params"
+          },
+          "remove_params": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Remove Params"
+          },
+          "headers": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Headers"
+          },
+          "cookie": {
+            "type": "string",
+            "title": "Cookie"
+          },
+          "body": {
+            "type": "string",
+            "title": "Body"
+          },
+          "timeout_ms": {
+            "default": 30000,
+            "title": "Timeout Ms",
+            "type": "integer"
+          },
+          "impersonate": {
+            "type": "string",
+            "title": "Impersonate"
+          },
+          "allow_redirects": {
+            "default": false,
+            "title": "Allow Redirects",
+            "type": "boolean"
+          }
+        },
+        "title": "replay_requestArguments",
+        "type": "object"
+      }
+    },
+    {
       "name": "reset_browser_state",
       "parameters": {
         "properties": {
@@ -1500,6 +1570,10 @@
             "default": false,
             "title": "Collect Values",
             "type": "boolean"
+          },
+          "script_url_pattern": {
+            "type": "string",
+            "title": "Script Url Pattern"
           }
         },
         "title": "trace_property_accessArguments",
