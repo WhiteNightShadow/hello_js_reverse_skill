@@ -53,6 +53,7 @@ AST 属性过滤同时约束方法调用，对象过滤支持 `this.bytecode` �
 | [multi-entry-surface-triage-and-diagnostic-specificity.md](multi-entry-surface-triage-and-diagnostic-specificity.md) | **[v3.17.1 新，已脱敏]** 同实体多入口闸门与诊断显式度分离、控制组失效下的零字节静默拒绝判读、跨域匿名票据握手隔离与超长 URL 预览截断纠偏 | ★★★ | R6 基线核对 → 同实体跨入口判据对比 → 分离匿名票据与登录态前置依赖 | 不分类 |
 | [endpoint-gate-strength-and-opaque-session-credential.md](endpoint-gate-strength-and-opaque-session-credential.md) | **[v3.18 新，已脱敏]** 同域多接口闸门强度分化（参数存在性门禁 vs 完整串真伪校验）、同格式伪造探针判别服务端会话凭证、次级拦截 SDK 归属与分页上限跳页纠偏 | ★★★ | R0（一级接口固定占位）+ R3（子接口最小沙箱运行拦截器喂入完整 URL）+ 四组参数消融 | 不分类 |
 | [multi-segment-env-payload-and-ua-header-coherence.md](multi-segment-env-payload-and-ua-header-coherence.md) | **[v3.19 新，已脱敏]** 多段式签名自定义编码环境段单点注入取明文、真实 DOM 节点数量扰动定位与 TLS 仿真通道下请求头 `User-Agent` 自洽翻转 | ★★★★★ | R3（`jsdom` 预置 `localStorage` 算法块与真实 DOM 计数）+ 编码入口单点 `inject` + 显式锁死 UA 的 TLS 仿真传输 | 不分类 |
+| [per-appid-signature-scope-and-device-credit-gate.md](per-appid-signature-scope-and-device-credit-gate.md) | **[v3.18.1 新，已脱敏]** 同网关多 `appId` 签名校验范围差异；`bx-ua` 生产者识别（版本号判据）、一次性令牌、设备信用门（`cna`）、跨 IP 不绑设备、长度不参与校验 | ★★★★☆ | R0（不校验签名的 appId）+ R3（真校验的 appId 用 vm/jsdom 跑原始 JSVMP）+ 四组 appId 消融 + 逐项删除 cookie 定位敏感项 | 判据分层（签名型 + 设备信用型） |
 
 [historical-experience-rules.md](historical-experience-rules.md) 是 v3.10 之前的 30 条经验法则原文，含大量单站结论，只作历史追溯，每条的现状见 [旧规则去向](../references/experience-rules-full.md)。
 
@@ -75,6 +76,7 @@ AST 属性过滤同时约束方法调用，对象过滤支持 `this.bytecode` �
 | 同一业务实体存在多条官方入口 + 主入口控制组即回 HTTP 200 空体/模糊风控提示 | multi-entry-surface-triage-and-diagnostic-specificity | 中（控制组先验核对、跨入口诊断显式度对比与前置登录依赖隔离） |
 | 同域名共用拦截 SDK 的父子接口对同一签名参数表现不同 + 伴生参数与会话 Cookie 同值 | endpoint-gate-strength-and-opaque-session-credential | 中（四组存在性门禁消融、同格式伪造探针判别会话凭证与最终完整串签名） |
 | 多段式分隔符令牌含自定义编码环境段 + 页面内发送 200 而多档 TLS 仿真默认头均回 403 | multi-segment-env-payload-and-ua-header-coherence | 中（编码入口单点取明文、DOM 数量扰动定位与锁死请求头 UA 自洽对照） |
+| 同一 api 名多 `appId` + 签名参数在部分入口可传占位值 + 失败码分层（`RGV587` / `FAIL_SYS_USER_VALIDATE` / `FAIL_SYS_TOKEN_EXOIRED`） | per-appid-signature-scope-and-device-credit-gate | 中（四组 appId 消融定"要不要算"，逐项删 cookie 定敏感载体，按错误码层级归层） |
 
 ## 变体关系图
 
