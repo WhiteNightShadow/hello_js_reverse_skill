@@ -7,8 +7,8 @@ description: >
   配套 Camoufox MCP 取证，交付可验证的采集程序，支持分页、断点续采和改版回归。
   仅用于自有或已授权接口；微信小程序 wxapkg 解包使用对应小程序技能。
 metadata:
-  version: "3.19.0"
-  mcp-compatible: "1.8.0（旧工作流兼容 1.6.x / 1.7.x；新参数需对应工具 schema；hook_jsvmp_interpreter 需 1.9.3；tap_stage_calls 需 1.9.4；rewrite_source、日志切片、环境包导出需 1.10.0；rdp_debugger 原生断点需 1.11.0+；inject 源码正则插桩、mock body_file、正则跨刷新断点需 1.12.0+；extract_script 与证据直落盘需 1.13.0+；url_truncated 需 1.13.1+；replay_request、Cookie 摘要、query_params、session_epoch 与 realm 诊断需 1.14.0+）"
+  version: "3.20.0"
+  mcp-compatible: "1.8.0（旧工作流兼容 1.6.x / 1.7.x；新参数需对应工具 schema；hook_jsvmp_interpreter 需 1.9.3；tap_stage_calls 需 1.9.4；rewrite_source、日志切片、环境包导出需 1.10.0；rdp_debugger 原生断点需 1.11.0+；inject 源码正则插桩、mock body_file、正则跨刷新断点需 1.12.0+；extract_script 与证据直落盘需 1.13.0+；url_truncated 需 1.13.1+；replay_request、Cookie 摘要、query_params、session_epoch 与 realm 诊断需 1.14.0+；标签页崩溃原地自愈 healed_page 需 1.14.1+）"
 ---
 
 # 通用采集与签名分析
@@ -149,6 +149,7 @@ metadata:
 
 ## 更新记录
 
+- v3.20.0（2026-12-17）：链路 A 新增多路复用网关按 `(接口路径, 操作名, 载荷内场景键)` 分化的四组消融约束与 Cookie Jar `N-1` 单删导出极小集的谬误防护；`original-sdk-runtime.md` 与 `jsdom-env-patches.md` 补充同目录多 JSVMP 导出面/版本号前缀辨识、离线截获 SDK 自诊断 `Image` 信标与异步 `Image.onload` 防初始化静默挂起，以及空种子退化短串与零交互正常短载荷的 S1/S3 边界；`protocol-analysis.md` 补充 `HTTP 200` 业务错误码四层处置（重放换算、短期签名种子 `Set-Cookie` 续期、冷却退避与链路 K 停批）及通用脱敏案例；同步 MCP v1.14.1（`launch_browser` 标签页缺失原地自愈 `healed_page=True`）。
 - v3.19.0（2026-12-07）：新增 TLS 仿真档位静默覆盖 `User-Agent` 破坏头与签名内嵌 UA 自洽的传输对照警示、自定义编码环境段的编码入口单点 `inject` 取明文与真实 DOM 节点数量扰动定位法及通用脱敏案例；同步 MCP v1.14.0（44 个工具，含 `replay_request` 双通道重放、`cookies(action="summary")`、`query_params`、`session_epoch` 与 `evaluate_js` Realm 诊断）；修复 `scripts/check-deps.sh` 在 Windows `autocrlf` / MSYS 路径与 `python3` 占位符下的兼容性（`camoufox-reverse-mcp#32`）。
 - v3.18.0（2026-12-01）：链路 A 新增「参数存在性门禁」四组消融（真值 / 同长随机值 / 空串 / 删键名）与「同格式伪造探针」（区分客户端可算产物与服务端登记的会话级外部凭证，严禁跨接口外推免签结论）；`original-sdk-runtime.md` 补充多安全脚本归属核验与拦截器最终完整 URL 一致性约束，`general-collection.md` 补充单页隐式上限致游标跳页核查，并新增通用脱敏案例与索引防反查门禁。
 - v3.17.1（2026-11-26）：链路 A/B 补充响应诊断显式度（明示缺口文案 vs 0 字节/空壳/模糊码多因同象）与控制组先验分流，明确基线失效时优先核查登录态并横向对比同实体其他官方入口判据，基线成立时再进入来源替换；同步 MCP v1.13.1 契约（`list_network_requests` 与 `wait_for` 请求摘要新增 `url_truncated` / `url_length` 与 `…` 截断标记，读参数或签名前先取完整 URL），补充通用脱敏案例并修复中文 Windows（GBK）下测试与脚本的 UTF-8 编码。

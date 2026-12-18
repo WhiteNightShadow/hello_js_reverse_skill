@@ -368,6 +368,44 @@ function patchErrorStackFormat(win, engine = 'firefox', vmModule = null) {
 }
 ```
 
+### 1.5 离线 `Image` 异步 `onload` 桩与 SDK 自诊断打点本地截获（按需启用）
+
+**问题**：在禁用外网资源加载的离线 `jsdom` 沙箱中，部分安全 SDK 会同时触发两类 `Image` 信标行为：① 内部 `try/catch` 吞掉环境异常后通过 `new Image().src = '.../error?stage=...'` 上报精确缺失阶段；② 初始化流程依赖一次 `Image.onload` 异步回调才会把最终签名导出函数挂到全局，而离线 `jsdom` 默认永不触发 `onload`/`onerror`，导致**零报错静默卡在半初始化状态**。可在保持零外网请求的前提下拦截 `src` 收集自诊断线索并异步回调 `onload`：
+
+```javascript
+function patchOfflineImageBeacon(win, beaconLog = [], markNativeFn = (fn) => fn) {
+  class OfflineImage extends win.EventTarget {
+    constructor(width = 0, height = 0) {
+      super();
+      this.width = Number(width) || 0;
+      this.height = Number(height) || 0;
+      this.complete = false;
+      this._src = '';
+      this.onload = null;
+      this.onerror = null;
+    }
+    get src() {
+      return this._src;
+    }
+    set src(value) {
+      this._src = String(value);
+      beaconLog.push(this._src); // 本地只读记录，不发起任何真实网络 I/O
+      setTimeout(() => {
+        this.complete = true;
+        const evt = new win.Event('load');
+        this.dispatchEvent(evt);
+        if (typeof this.onload === 'function') this.onload.call(this, evt);
+      }, 0);
+    }
+  }
+  Object.defineProperty(OfflineImage.prototype, Symbol.toStringTag, {
+    value: 'HTMLImageElement',
+    configurable: true,
+  });
+  win.Image = markNativeFn(OfflineImage);
+}
+```
+
 ### 2. navigator.webdriver
 
 **问题**：jsdom 中 `navigator.webdriver` 为 `undefined`，真实浏览器为 `false`（Camoufox 在 C++ 层已处理）。
@@ -1096,6 +1134,7 @@ function patchEnvironment(win, doc, nav, options = {}) {
   // - 若目标检测 document/navigator 自有属性数量：补丁直接挂原型，或在 ⑤ 之后调 alignOwnAndProtoShape(...)
   // - 若目标实读 document.all 活性：以 node --allow-natives-syntax 启动并调 patchDocumentAll(...)
   // - 若基线为 Firefox/Safari UA 且目标用正则解析 Error().stack：指定 vm.Script filename 并调 patchErrorStackFormat(win, 'firefox', vm)
+  // - 若 SDK 零报错但导出签名函数迟迟不挂载，或通过 Image 信标上报内部缺失阶段：调 patchOfflineImageBeacon(win, beaconLog, markNative) 并在下一拍轮询导出面
   // - 画布/WebGL 返回值先核对基线浏览器实测输出（含抗指纹全零摘要），勿盲目换入第三方原生渲染库
 }
 ```

@@ -50,7 +50,20 @@ EXTRA_SITE_TERMS = ['tiktok', 'douyin', '抖音', '瑞数', 'akamai', 'cloudflar
                     'jd.com', '360buy', 'h5st', 'paramssign', 'functionid', '__genkey', 'jstk.do',
                     'x-api-eid-token', 'x-rp-client', 'x-referer-page', 'kuangjia', 'notjsonp', 'isselfsku',
                     'wq_', 'tk03', 'tk06', 'b5216', 'hgfedcbazyxw', '_4uhwe', '_4ekgx', '_4xocz',
-                    'extend.bu', 'webglfp', '112380', 'firefox147', 'firefox144', 'firefox135']
+                    'extend.bu', 'webglfp', '112380', 'firefox147', 'firefox144', 'firefox135',
+                    'taobao', 'tmall', 'mmstat', 'mtop', 'mtopjsonp', 'h5api',
+                    'wirelessrecommend', 'relationrecommend', 'recommendstream', 'umdcv4', 'repwd.json',
+                    'baxia', 'baxiacommon', '__baxia__', 'getfymodule', 'postfymodule', 'etmodule',
+                    'getfytoken', 'getuidtoken', 'getettoken', 'etsign', '__awsc_et__',
+                    'awsc', 'awscinner', 'fireye', 'fireyejs', 'fyobj', 'webumid', 'um.js', 'et_f.js', 'collina',
+                    '__sec_sdk_ins', 'acjs.', 'et_h156',
+                    'bx-ua', 'bx-umidtoken', 'bx_et', 'x-pipu2', 'nc_param_', 'fast-load',
+                    '_m_h5_tk', '__etag__cna__id__', 'lswucn', 't2ga', '234!',
+                    '12574478', '34385', '44720', '542299', '34558938',
+                    'hqafi8xyorecax0+a5ty8kug', 'tvjekbmteepwwfiv', 'fh_izg0xajr7fzduimcg',
+                    'rgv587', 'fail_sys_illegal_access', 'fail_sys_user_validate',
+                    'fail_sys_token_exoired', 'fail_sys_token_empty', 'token_exoired',
+                    'ipify.org', 'ipip.net']
 LEGACY_NON_DESENSITIZED_CASES = {
     'README.md',
     '_template.md',
@@ -122,7 +135,7 @@ class GenericMethodTests(unittest.TestCase):
     def test_desensitized_cases_do_not_leak_site_terms(self):
         desensitized = [path for path in sorted((ROOT / 'cases').glob('*.md'))
                         if '平台类型：通用（已脱敏）' in read(path)]
-        self.assertGreaterEqual(len(desensitized), 9)
+        self.assertGreaterEqual(len(desensitized), 10)
         self.assert_absent(sorted(case_keywords()) + EXTRA_SITE_TERMS, desensitized,
                            'Desensitized cases must stay free of site/vendor terms:')
 
