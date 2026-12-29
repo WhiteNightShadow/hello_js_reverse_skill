@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "mcp_version": "1.14.1",
+  "mcp_version": "1.14.2",
   "tools": [
     {
       "name": "check_environment",
@@ -55,6 +55,11 @@
             },
             "type": "array",
             "title": "Sections"
+          },
+          "overwrite": {
+            "default": false,
+            "title": "Overwrite",
+            "type": "boolean"
           }
         },
         "title": "compare_envArguments",
@@ -244,6 +249,11 @@
           "save_path": {
             "title": "Save Path",
             "type": "string"
+          },
+          "overwrite": {
+            "default": false,
+            "title": "Overwrite",
+            "type": "boolean"
           }
         },
         "required": [
@@ -779,6 +789,11 @@
           "output_path": {
             "type": "string",
             "title": "Output Path"
+          },
+          "overwrite": {
+            "default": false,
+            "title": "Overwrite",
+            "type": "boolean"
           }
         },
         "required": [
@@ -1159,6 +1174,11 @@
             "title": "Save Path",
             "type": "string"
           },
+          "overwrite": {
+            "default": false,
+            "title": "Overwrite",
+            "type": "boolean"
+          },
           "max_chars": {
             "default": 4000000,
             "title": "Max Chars",
@@ -1390,6 +1410,11 @@
           "save_path": {
             "type": "string",
             "title": "Save Path"
+          },
+          "overwrite": {
+            "default": false,
+            "title": "Overwrite",
+            "type": "boolean"
           }
         },
         "required": [
@@ -1607,6 +1632,11 @@
           "path": {
             "type": "string",
             "title": "Path"
+          },
+          "overwrite": {
+            "default": false,
+            "title": "Overwrite",
+            "type": "boolean"
           }
         },
         "title": "trace_sessionArguments",
