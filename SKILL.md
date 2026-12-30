@@ -7,8 +7,8 @@ description: >
   配套 Camoufox MCP 取证，交付可验证的采集程序，支持分页、断点续采和改版回归。
   仅用于自有或已授权接口；微信小程序 wxapkg 解包使用对应小程序技能。
 metadata:
-  version: "3.20.1"
-  mcp-compatible: "1.8.0（旧工作流兼容 1.6.x / 1.7.x；新参数需对应工具 schema；hook_jsvmp_interpreter 需 1.9.3；tap_stage_calls 需 1.9.4；rewrite_source、日志切片、环境包导出需 1.10.0；rdp_debugger 原生断点需 1.11.0+；inject 源码正则插桩、mock body_file、正则跨刷新断点需 1.12.0+；extract_script 与证据直落盘需 1.13.0+；url_truncated 需 1.13.1+；replay_request、Cookie 摘要、query_params、session_epoch 与 realm 诊断需 1.14.0+；标签页崩溃原地自愈 healed_page 需 1.14.1+；全仓文件 I/O 工作目录边界约束与 overwrite 保护需 1.14.2+）"
+  version: "3.20.2"
+  mcp-compatible: "1.8.0（旧工作流兼容 1.6.x / 1.7.x；新参数需对应工具 schema；hook_jsvmp_interpreter 需 1.9.3；tap_stage_calls 需 1.9.4；rewrite_source、日志切片、环境包导出需 1.10.0；rdp_debugger 原生断点需 1.11.0+；inject 源码正则插桩、mock body_file、正则跨刷新断点需 1.12.0+；extract_script 与证据直落盘需 1.13.0+；url_truncated 需 1.13.1+；replay_request、Cookie 摘要、query_params、session_epoch 与 realm 诊断需 1.14.0+；标签页崩溃原地自愈 healed_page 需 1.14.1+；全仓文件 I/O 工作目录边界约束、.git 写保护与 overwrite 保护需 1.14.2 / 1.14.3+）"
 ---
 
 # 通用采集与签名分析
@@ -149,7 +149,8 @@ metadata:
 
 ## 更新记录
 
-- v3.20.1（2026-12-30）：同步 `camoufox-reverse-mcp v1.14.2` 工具契约快照与路径安全规范（#36，CWE-22 / CWE-59）：全量本地文件读写参数默认限定在 MCP 服务启动工作目录内（跨目录需启动参数 `--output-dir` 或 `CAMOUFOX_MCP_OUTPUT_DIR`），拒绝符号链接与越界建目录，`export_state`、`scripts`、`compare_env`、`instrumentation`、`trace_session` 与 `rdp_debugger` 新增 `overwrite: bool = False`，敏感导出文件统一 `0600` 原子落盘。
+- v3.20.2（2026-12-30）：同步 `camoufox-reverse-mcp v1.14.3` 纵深路径安全契约（#36、#37，CWE-22 / CWE-59 / CWE-73）：校准通用文件读写工具（默认限定在服务启动工作目录或 `--output-dir` 白名单内，且全模式禁止读写 `.git` 元数据目录与穿越深层符号链接/Junction）与 `query_trace_file`（固定限定在私有 `CACHE_DIR` 追踪缓存目录并经 `O_NOFOLLOW` 读取）的边界说明，同步 `import_state` 浏览器启动前 `O_NOFOLLOW` 内存预读与 `trace_session(path="")` 默认缓存落盘兼容契约。
+- v3.20.1（2026-12-30）：同步 `camoufox-reverse-mcp v1.14.2` 工具契约快照与路径安全规范（#36，CWE-22 / CWE-59）：本地文件读写参数默认限定在 MCP 服务启动工作目录内（跨目录需启动参数 `--output-dir` 或 `CAMOUFOX_MCP_OUTPUT_DIR`，`query_trace_file` 限定在私有 `CACHE_DIR` 缓存），拒绝符号链接与越界建目录，`export_state`、`scripts`、`compare_env`、`instrumentation`、`trace_session` 与 `rdp_debugger` 新增 `overwrite: bool = False`，敏感导出文件统一 `0600` 原子落盘。
 - v3.20.0（2026-12-17）：链路 A 新增多路复用网关按 `(接口路径, 操作名, 载荷内场景键)` 分化的四组消融约束与 Cookie Jar `N-1` 单删导出极小集的谬误防护；`original-sdk-runtime.md` 与 `jsdom-env-patches.md` 补充同目录多 JSVMP 导出面/版本号前缀辨识、离线截获 SDK 自诊断 `Image` 信标与异步 `Image.onload` 防初始化静默挂起，以及空种子退化短串与零交互正常短载荷的 S1/S3 边界；`protocol-analysis.md` 补充 `HTTP 200` 业务错误码四层处置（重放换算、短期签名种子 `Set-Cookie` 续期、冷却退避与链路 K 停批）及通用脱敏案例；同步 MCP v1.14.1（`launch_browser` 标签页缺失原地自愈 `healed_page=True`）。
 - v3.19.0（2026-12-07）：新增 TLS 仿真档位静默覆盖 `User-Agent` 破坏头与签名内嵌 UA 自洽的传输对照警示、自定义编码环境段的编码入口单点 `inject` 取明文与真实 DOM 节点数量扰动定位法及通用脱敏案例；同步 MCP v1.14.0（44 个工具，含 `replay_request` 双通道重放、`cookies(action="summary")`、`query_params`、`session_epoch` 与 `evaluate_js` Realm 诊断）；修复 `scripts/check-deps.sh` 在 Windows `autocrlf` / MSYS 路径与 `python3` 占位符下的兼容性（`camoufox-reverse-mcp#32`）。
 - v3.18.0（2026-12-01）：链路 A 新增「参数存在性门禁」四组消融（真值 / 同长随机值 / 空串 / 删键名）与「同格式伪造探针」（区分客户端可算产物与服务端登记的会话级外部凭证，严禁跨接口外推免签结论）；`original-sdk-runtime.md` 补充多安全脚本归属核验与拦截器最终完整 URL 一致性约束，`general-collection.md` 补充单页隐式上限致游标跳页核查，并新增通用脱敏案例与索引防反查门禁。
